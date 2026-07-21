@@ -1,0 +1,49 @@
+# ============================================================
+# Poker44 miner .gitignore
+# Rule: publish ALL code + data so the repo/commit/implementation
+# is verifiable, EXCEPT the model artifact, the training folder,
+# and the private .env (which carries the operator score bias).
+# ============================================================
+
+# ----- Secrets / operator config (carries POKER44_SCORE_BIAS) -----
+.env
+.env.*
+.envDev
+.envProd
+
+# ----- Model artifacts (do NOT publish) -----
+models/
+*.joblib
+*.pkl
+
+# ----- Training folder / trainer (do NOT publish) -----
+training/
+tools/train_models.py
+
+# ----- Python / virtualenvs -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+miner_env/
+*_env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# ----- Runtime / logs / local capture -----
+wandb/
+runs/
+live_capture/
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# ----- Editor / OS -----
+.vscode/
+.idea/
+.DS_Store
+CLAUDE.md
